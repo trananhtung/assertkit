@@ -1,0 +1,100 @@
+# assertkit
+
+> Tiny, type-safe **assertions** — `invariant` / `assert` with TypeScript **narrowing**, `assertDefined`, `assertNever` exhaustiveness, `ensure`, and lazy messages. **Zero dependencies**.
+
+[![CI](https://github.com/trananhtung/assertkit/actions/workflows/ci.yml/badge.svg)](https://github.com/trananhtung/assertkit/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/assertkit.svg)](https://www.npmjs.com/package/assertkit)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/assertkit)](https://bundlephobia.com/package/assertkit)
+[![types](https://img.shields.io/npm/types/assertkit.svg)](https://www.npmjs.com/package/assertkit)
+[![license](https://img.shields.io/npm/l/assertkit.svg)](./LICENSE)
+
+`tiny-invariant` throws when a condition is false — but TypeScript still thinks
+your value could be `null` on the next line. `assertkit` uses real **assertion
+signatures** (`asserts condition`), so a passing assertion actually **narrows the
+type**. Same tiny footprint, plus `assertDefined`, exhaustiveness checks, and
+lazy messages. **Zero dependencies**.
+
+```ts
+import { invariant } from "assertkit";
+
+function greet(name: string | null) {
+  invariant(name, "name is required");
+  return name.toUpperCase(); // ✅ `name` is `string` here
+}
+```
+
+## Why assertkit?
+
+- **It narrows.** `invariant` / `assert` / `assertDefined` carry `asserts`
+  signatures, so the compiler refines the type after the call — no `!` or casts.
+- **Exhaustiveness for free.** `assertNever` makes a `switch` fail to compile when
+  you add a union member and forget to handle it.
+- **Lazy messages.** Pass a `() => string`; it only runs when the assertion fails,
+  so expensive diagnostics cost nothing on the happy path.
+- **`ensure` for inline use.** Assert-and-return in a single expression.
+- **One typed error.** Everything throws `AssertionError`.
+- **Zero dependencies**, ESM + CJS + types, ~0.3 kB.
+
+## Install
+
+```bash
+npm install assertkit
+# or: pnpm add assertkit  /  yarn add assertkit  /  bun add assertkit
+```
+
+## API
+
+### `invariant(condition, message?)` / `assert(condition, message?)`
+
+Throw `AssertionError` when `condition` is falsy; narrow it to truthy otherwise.
+
+```ts
+invariant(user, "user not loaded");
+invariant(items.length > 0, () => `expected items, got ${items.length}`);
+```
+
+### `assertDefined(value, message?)`
+
+Throw when `value` is `null`/`undefined`; narrow to `NonNullable<T>`. (`0`, `""`,
+`false` pass — they're defined.)
+
+```ts
+assertDefined(config.apiKey, "API key missing");
+config.apiKey.slice(0, 4); // string, not string | undefined
+```
+
+### `ensure(value, message?)`
+
+Like `assertDefined`, but returns the value for inline use.
+
+```ts
+const root = ensure(document.querySelector("#app"), "missing #app");
+```
+
+### `assertNever(value, message?)`
+
+Exhaustiveness guard for unions.
+
+```ts
+type Shape = { kind: "circle" } | { kind: "square" };
+
+function area(s: Shape) {
+  switch (s.kind) {
+    case "circle": return /* … */ 0;
+    case "square": return /* … */ 0;
+    default: return assertNever(s); // compile error if a case is missing
+  }
+}
+```
+
+### `fail(message?)`
+
+Always throws — for unreachable branches or "not implemented" guards.
+
+```ts
+if (mode === "legacy") fail("legacy mode removed");
+```
+
+## License
+
+[MIT](./LICENSE) © Tung Tran
