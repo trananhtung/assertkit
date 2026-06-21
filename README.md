@@ -3,10 +3,10 @@
 > Tiny, type-safe **assertions** — `invariant` / `assert` with TypeScript **narrowing**, `assertDefined`, `assertNever` exhaustiveness, `ensure`, and lazy messages. **Zero dependencies**.
 
 [![CI](https://github.com/trananhtung/assertkit/actions/workflows/ci.yml/badge.svg)](https://github.com/trananhtung/assertkit/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/assertkit.svg)](https://www.npmjs.com/package/assertkit)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/assertkit)](https://bundlephobia.com/package/assertkit)
-[![types](https://img.shields.io/npm/types/assertkit.svg)](https://www.npmjs.com/package/assertkit)
-[![license](https://img.shields.io/npm/l/assertkit.svg)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/@billdaddy/assertkit.svg)](https://www.npmjs.com/package/@billdaddy/assertkit)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/@billdaddy/assertkit)](https://bundlephobia.com/package/@billdaddy/assertkit)
+[![types](https://img.shields.io/npm/types/@billdaddy/assertkit.svg)](https://www.npmjs.com/package/@billdaddy/assertkit)
+[![license](https://img.shields.io/npm/l/@billdaddy/assertkit.svg)](./LICENSE)
 
 `tiny-invariant` throws when a condition is false — but TypeScript still thinks
 your value could be `null` on the next line. `assertkit` uses real **assertion
@@ -15,7 +15,7 @@ type**. Same tiny footprint, plus `assertDefined`, exhaustiveness checks, and
 lazy messages. **Zero dependencies**.
 
 ```ts
-import { invariant } from "assertkit";
+import { invariant } from "@billdaddy/assertkit";
 
 function greet(name: string | null) {
   invariant(name, "name is required");
@@ -38,8 +38,8 @@ function greet(name: string | null) {
 ## Install
 
 ```bash
-npm install assertkit
-# or: pnpm add assertkit  /  yarn add assertkit  /  bun add assertkit
+npm install @billdaddy/assertkit
+# or: pnpm add @billdaddy/assertkit  /  yarn add @billdaddy/assertkit  /  bun add @billdaddy/assertkit
 ```
 
 ## API
