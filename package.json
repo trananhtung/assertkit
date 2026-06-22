@@ -1,6 +1,6 @@
 {
   "name": "@billdaddy/assertkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tiny, type-safe assertions — invariant/assert with TypeScript narrowing, assertDefined, assertNever exhaustiveness, ensure, and lazy messages. Zero dependencies.",
   "keywords": [
     "assert",
